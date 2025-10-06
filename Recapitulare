@@ -1,0 +1,65 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+
+
+using namespace std;
+
+struct Masina
+{
+// char=un caracter
+// char*=sir de caractere
+
+char* marca; //de fiecare data cand fol. pointeri ..
+char* culoare;
+int an;
+};
+void afisareMasina(Masina masina)
+{
+cout << endl << "Masina " << masina.marca << " este de culoare " << masina.culoare << " si a fost fabricata in anul " << masina.an<<".";
+}
+int suma()
+{
+int suma = 0,dim=5;
+int numere[] = { 15,19,5,28,49 };
+for (int i = 0; i < dim; i++)
+{
+suma = suma + numere[i];
+//suma += numere[i];
+}
+return suma;
+}
+float medie()
+{
+float medieNr=0.0f;
+int s = 0, n = 4;
+int v[] = { 2,3,6,10 };
+for (int j = 0; j < n; j++)
+{
+s += v[j];
+}
+medieNr = s / n;
+return medieNr;
+}
+
+void main()
+{
+//cout << endl << "Mesaj la consola";
+Masina masina;
+masina.an = 2021;
+masina.marca = new char[strlen("Ford") + 1];
+strcpy(masina.marca, "Ford");
+masina.culoare = new char[strlen("Albastru") + 1];
+strcpy(masina.culoare, "Albastru");
+
+afisareMasina(masina);
+
+cout << endl << "Suma este: " << suma();
+cout << endl << "media este: " << medie();
+
+//DEZALOCARI
+delete[] masina.marca;
+delete[] masina.culoare;
+
+
+}
+//ASSIGNMENT: LUCRATI CATE EX CU STRCTURI (mai multe functii,sa punem vectorul ca paramentru)etc
